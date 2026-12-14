@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "gilla",
+  "version": "${version}",
+  "name": "Gilla",
+  "description": "Mod inspire de Gilla : recycleur, carte d'acces, porte verrouillee, monstre et mode 'Be the Monster'.",
+  "authors": ["toi"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.gilla.GillaMod"],
+    "client": ["com.gilla.GillaClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

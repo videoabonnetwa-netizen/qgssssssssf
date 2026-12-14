@@ -1,0 +1,7 @@
+{
+  "block.gilla.recycler": "Recycleur",
+  "block.gilla.locked_door": "Porte verrouillée",
+  "item.gilla.keycard": "Carte d'accès",
+  "item.gilla.bolt": "Boulon",
+  "entity.gilla.gilla_monster": "Monstre de Gilla"
+}

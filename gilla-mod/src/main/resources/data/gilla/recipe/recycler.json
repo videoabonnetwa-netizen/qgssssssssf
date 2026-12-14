@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["III", "IFI", "III"],
+  "key": { "I": "minecraft:iron_ingot", "F": "minecraft:furnace" },
+  "result": { "id": "gilla:recycler", "count": 1 }
+}

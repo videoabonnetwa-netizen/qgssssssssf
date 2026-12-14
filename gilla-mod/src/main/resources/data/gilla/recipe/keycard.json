@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["gilla:bolt", "gilla:bolt", "gilla:bolt", "minecraft:redstone"],
+  "result": { "id": "gilla:keycard", "count": 1 }
+}
