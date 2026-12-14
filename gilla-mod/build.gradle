@@ -1,10 +1,45 @@
 
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(25)
-    }
+name: Minecraft Mod Compiler
 
-    withSourcesJar()
-    sourceCompatibility = JavaVersion.VERSION_25
-    targetCompatibility = JavaVersion.VERSION_25
-}
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.5.0'
+
+      - name: Compile Mod
+        working-directory: gilla-mod
+        env:
+          JAVA_HOME: ${{ env.JAVA_HOME_21_X64 }}
+          GRADLE_OPTS: -Dorg.gradle.java.installations.fromEnv=JAVA_HOME_25_X64
+        run: gradle build
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: Gilla-Mod
+          path: gilla-mod/build/libs/*.jar
